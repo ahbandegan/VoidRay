@@ -1,0 +1,52 @@
+# VoidRay Root .gitignore
+
+# OS & System files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# IDEs & Editors
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.fleet/
+*.swp
+*.swo
+*~
+
+# Gradle & Kotlin caches
+.gradle/
+.kotlin/
+build/
+**/build/
+local.properties
+
+# Android build outputs, captures & native build
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.hprof
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys & secrets (NEVER commit keystores or secret configs!)
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+*.env
+.env.*
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
