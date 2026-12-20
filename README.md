@@ -2,7 +2,7 @@
 
 **VoidRay** is a modern, privacy-focused multi-protocol VPN client for **Android** (Kotlin, Jetpack Compose, Navigation 3, Jetpack Glance) and **Desktop** (C++20, Qt 6 / QML), supporting both **sing-box** and **Xray-core**.
 
-> **Status:** `v1.0.0` released for **Android** (`singbox` & `xray` flavors with R8 shrinking + per-ABI splits) and **Linux Desktop** (AppImage, `.deb`, portable `.tar.gz`, and Arch `.pkg.tar.zst`).
+> **Status:** `v1.0.0` released for **Android** (`singbox` & `xray` flavors with R8 shrinking + per-ABI splits), **Windows Desktop** (x64 Installer & Portable ZIP), and **Linux Desktop** (**[Arch AUR `voidray`](https://aur.archlinux.org/packages/voidray)**, Arch `.pkg.tar.zst`, AppImage, `.deb`, and portable `.tar.gz`).
 
 ## Repository Architecture
 
@@ -42,10 +42,11 @@ VoidRay Android builds two side-by-side installable flavors from a shared Clean 
 | **`singbox`** | `ir.amirhesambandegan.voidray.singbox` | `libbox 1.14.0` (userspace `gvisor` TUN stack) | VLESS (TLS / Reality), VMess, Trojan, Shadowsocks, Hysteria2, TUIC, WireGuard (`endpoints` + PSK), SOCKS5, HTTP, Raw sing-box JSON |
 | **`xray`** | `ir.amirhesambandegan.voidray.xray` | `libXray.aar` API v3 / Xray `26.11.9` (native TUN) | VLESS (TLS / Reality), VMess, Trojan, Shadowsocks, WireGuard (+ PSK), SOCKS5, HTTP, Raw Xray JSON |
 
-### Desktop (Linux / Cross-Platform Qt 6)
-- **Faithful StarRay Dark UI**: Matching obsidian palette (`#090D16` / `#111827`), bundled fonts (`Afacad Flux`, `Instrument Sans`, `Spline Sans Mono`), country flag avatars, animated central power button, 7-day traffic bar chart, and bottom navigation (`Home`, `Profiles`, `Settings`) + `Statistics`.
-- **Live Dual Core Switching**: Switch directly between **`sing-box`** and **`Xray-core`** in Settings (auto-detects binaries in `PATH`, `<app>/cores/`, or custom configured paths).
-- **Desktop Proxy Modes**: **System Proxy** (GNOME / KDE / Windows / macOS), **Local Proxy Only** (SOCKS5 + HTTP), or **TUN Mode**.
+### Desktop (Windows & Linux Qt 6)
+- **Faithful StarRay Dark UI**: Matching obsidian palette (`#090D16` / `#111827`), bundled fonts (`Afacad Flux`, `Instrument Sans`, `Spline Sans Mono`), crisp `QSvgRenderer` Material icons, country flag avatars, animated central power button, 7-day traffic bar chart, and bottom navigation (`Home`, `Profiles`, `Settings`) + `Statistics`.
+- **Live Dual Core Switching**: Switch directly between **`sing-box`** and **`Xray-core`** in Settings (auto-detects binaries in `PATH`, `<app>/cores/`, or downloads official core binaries from inside VoidRay).
+- **Desktop Proxy Modes**: **System Proxy** (GNOME / KDE / Windows / macOS), **Local Proxy Only** (SOCKS5 + HTTP), or **TUN Mode** (one-time `CAP_NET_ADMIN` on Linux, UAC elevation on Windows).
+- **Arch Linux AUR**: Install directly from the AUR ([`voidray`](https://aur.archlinux.org/packages/voidray)): `yay -S voidray` or `paru -S voidray`.
 - **System Tray & Persistence**: Tray quick-toggle, minimize-to-tray, live speed & duration tracking, SQLite profile & traffic history, and credential-redacting logs.
 
 ### Shared Capabilities (Android & Desktop)
@@ -128,6 +129,13 @@ ctest --test-dir build --output-on-failure
 ---
 
 ## Roadmap
-- [ ] Windows & macOS signed desktop builds
+- [x] Windows x64 desktop installer & portable ZIP (GitHub Actions CI)
+- [x] Official Arch Linux AUR package ([`voidray`](https://aur.archlinux.org/packages/voidray))
+- [ ] macOS desktop builds & code signing
 - [ ] Optional multi-language UI strings (English / Persian)
-- [ ] Automated GitHub Actions CI/CD release pipeline
+
+---
+
+## License
+
+VoidRay is released under the [MIT License](LICENSE).
