@@ -25,7 +25,14 @@ $RECYCLE.BIN/
 .kotlin/
 build/
 **/build/
+desktop/build-*/
+desktop/dist/
 local.properties
+
+# Desktop / Linux packaging outputs
+*.AppImage
+*.pkg.tar.zst
+*.pkg.tar.xz
 
 # Android build outputs, captures & native build
 *.apk
