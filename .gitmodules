@@ -1,0 +1,8 @@
+[submodule "desktop"]
+	path = desktop
+	url = https://github.com/ahbandegan/VoidRay-desktop.git
+	branch = main
+[submodule "android"]
+	path = android
+	url = https://github.com/ahbandegan/VoidRay-android.git
+	branch = main

@@ -2,7 +2,33 @@
 
 **VoidRay** is a modern, privacy-focused multi-protocol VPN client for **Android** (Kotlin, Jetpack Compose, Navigation 3, Jetpack Glance) and **Desktop** (C++20, Qt 6 / QML), supporting both **sing-box** and **Xray-core**.
 
-> **Status:** `v1.0.0` released for **Android** (`singbox` & `xray` flavors with R8 shrinking + per-ABI splits) and **Linux Desktop** (AppImage, portable `.tar.gz`, and Arch `.pkg.tar.zst`).
+> **Status:** `v1.0.0` released for **Android** (`singbox` & `xray` flavors with R8 shrinking + per-ABI splits) and **Linux Desktop** (AppImage, `.deb`, portable `.tar.gz`, and Arch `.pkg.tar.zst`).
+
+## Repository Architecture
+
+This repository is the umbrella superproject linking the standalone platform repositories via **Git Submodules**:
+
+```text
+VoidRay-desktop ──▶ VoidRay ◀── VoidRay-android
+```
+
+| Path | Standalone Repository | Platform |
+| :--- | :--- | :--- |
+| `android/` | [ahbandegan/VoidRay-android](https://github.com/ahbandegan/VoidRay-android) | Android (Kotlin, Jetpack Compose, Glance) |
+| `desktop/` | [ahbandegan/VoidRay-desktop](https://github.com/ahbandegan/VoidRay-desktop) | Desktop (C++20, Qt 6 / QML) |
+
+### Cloning with Submodules
+
+```bash
+# Clone VoidRay together with Android & Desktop submodules
+git clone --recursive https://github.com/ahbandegan/VoidRay.git
+
+# Or if already cloned without --recursive:
+git submodule update --init --recursive
+
+# Pull latest commits from both sub-repositories:
+git submodule update --remote --merge
+```
 
 ---
 
@@ -45,15 +71,16 @@ VoidRay Android builds two side-by-side installable flavors from a shared Clean 
 
 ```text
 VoidRay/
+├── .gitmodules
 ├── README.md
-├── android/
+├── android/                    # Git submodule -> ahbandegan/VoidRay-android
 │   ├── gradle/libs.versions.toml
 │   └── app/src/
 │       ├── main/               # Shared Clean Architecture, StarRay Compose UI, Glance widget, TileService
 │       ├── singbox/            # libbox 1.14.0 engine, PlatformInterface, SingBoxRealDelayTester
 │       ├── xray/               # libXray API v3 bridge, XrayEngine, XrayRealDelayTester
 │       └── test/               # Unit tests for parsers, config builders, navigation & use cases
-└── desktop/
+└── desktop/                    # Git submodule -> ahbandegan/VoidRay-desktop
     ├── CMakeLists.txt
     ├── README.md
     ├── qml/                    # StarRay Dark QML theme, reusable components, Home/Profiles/Settings/Statistics
@@ -61,9 +88,9 @@ VoidRay/
     ├── src/
     │   ├── core/               # Models, Formatters, Constants, Redacting Logger
     │   ├── data/               # SQLite DatabaseManager, SettingsStore, Parsers, UniversalConfigBuilder
-    │   ├── engine/             # CoreProcessManager (sing-box / xray), SystemProxyManager, RealDelayTester
+    │   ├── engine/             # CoreProcessManager (sing-box / xray), CoreInstaller, SystemProxyManager, RealDelayTester
     │   └── controller/         # VoidRayController QML bridge & TrayManager
-    ├── packaging/linux/        # AppImage, portable tarball, install/uninstall scripts & Arch PKGBUILD
+    ├── packaging/linux/        # AppImage, .deb, portable tarball, install/uninstall scripts & Arch PKGBUILD
     └── tests/                  # Qt Test suite (voidray_core_tests)
 ```
 

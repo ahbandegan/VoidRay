@@ -1,5 +1,0 @@
-<resources>
-    <string name="app_name">VoidRay</string>
-    <string name="qs_tile_label">VoidRay VPN</string>
-    <string name="widget_description">One-tap VoidRay VPN toggle with live server status and traffic.</string>
-</resources>
