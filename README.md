@@ -142,6 +142,16 @@ This repository (along with the `VoidRay-android` and `VoidRay-desktop` submodul
 
 ---
 
+## Support
+
+If you find this project helpful, this is another way to say thanks.
+
+<a href="https://nowpayments.io/donation/ahbandegan" target="_blank" rel="noreferrer noopener">
+  <img src="https://nowpayments.io/images/embeds/donation-button-black.svg" alt="Crypto donation button by NOWPayments">
+</a>
+
+---
+
 ## License
 
 VoidRay is released under the [MIT License](LICENSE).
