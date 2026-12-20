@@ -136,6 +136,12 @@ ctest --test-dir build --output-on-failure
 
 ---
 
+## Repository Access & Contributions
+
+This repository (along with the `VoidRay-android` and `VoidRay-desktop` submodules) is **public read-only** for transparency, security auditing, and building from source. Direct pushes and write access are locked to the repository owner; external contributions/pushes are not accepted directly on this repository. You are free to clone, build, or fork the codebase under the terms of the MIT License.
+
+---
+
 ## License
 
 VoidRay is released under the [MIT License](LICENSE).
